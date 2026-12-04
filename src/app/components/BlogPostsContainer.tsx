@@ -9,7 +9,9 @@ import { BlogPostListData } from '@/types/strapiTypes';
 
 
 export function BlogPostsContainer({ data }: { data: Array<BlogPostListData> | null }): JSX.Element {
-    const [ref, isVisible] = useInView<HTMLDivElement>(appConstants.IN_VIEW_THRESHOLD);
+    // once = true: Die Karten blenden einmal ein und bleiben danach sichtbar,
+    // auch wenn weiter zu einem anderen Abschnitt gescrollt wird.
+    const [ref, isVisible] = useInView<HTMLDivElement>(appConstants.IN_VIEW_THRESHOLD, true);
     
     if (!data){return <DataNotFound />}
 

@@ -73,9 +73,14 @@
   overflow-wrap: break-word; // Notbremse für einzelne überlange Wörter
 }
 
+// Gleich breite Spalten statt Flex: Mit flex-basis auf Inhaltsbreite blieben
+// die Buttons unterschiedlich breit, weil sie von verschieden großen Basen aus
+// wachsen. Die 1fr-Spalten richten sich stattdessen nach dem breiteren Label.
 .ctaRow {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  width: fit-content;
   gap: 0.75rem;
   margin-top: 0.35rem;
 }
@@ -161,9 +166,16 @@
     min-height: min(62svh, 480px);
   }
 
+  // Über die volle Breite, weiterhin gleich breit. auto-fit bricht die Reihe
+  // von selbst auf eine Spalte um, sobald 9rem je Button nicht mehr passen.
+  .ctaRow {
+    width: 100%;
+    grid-auto-flow: row;
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  }
+
   .ctaPrimary,
   .ctaSecondary {
-    flex: 1 1 auto;
     justify-content: center;
     padding: 0 1rem;
   }
