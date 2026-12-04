@@ -89,6 +89,9 @@
 .ctaSecondary {
   display: inline-flex;
   align-items: center;
+  // Zentriert in beiden Ansichten: Die Buttons sind durch die gleich breiten
+  // Spalten breiter als ihr Text, beim kürzeren Label säße er sonst links.
+  justify-content: center;
   gap: 0.6rem;
   min-height: $button-height;
   padding: 0 1.5rem;
@@ -176,7 +179,6 @@
 
   .ctaPrimary,
   .ctaSecondary {
-    justify-content: center;
     padding: 0 1rem;
   }
 }
