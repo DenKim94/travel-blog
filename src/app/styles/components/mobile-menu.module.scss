@@ -1,7 +1,7 @@
 @use '../variables.module.scss' as *;
 
 $menu-button-border-radius: 6px;
-$menu-items-column-gap: 15px;
+$menu-items-column-gap: 0.75rem; // zusätzlich zur Tap-Fläche der Einträge
 $menu-items-row-gap: 10px;
 $menu-items-transition-duration: 0.3s;
 
@@ -56,7 +56,10 @@ $menu-items-transition-duration: 0.3s;
     gap: $menu-items-column-gap;
     list-style-type: none;
     justify-content: flex-start;
-    align-items: left;
+    // stretch, damit die Einträge die volle Breite einnehmen und sich auch
+    // neben dem Text treffen lassen. (Zuvor stand hier das ungültige "left",
+    // das ohnehin auf stretch zurückfiel.)
+    align-items: stretch;
     padding-left: $side-gap;
     padding-top: calc(#{$header-height}/2);
 
@@ -72,7 +75,13 @@ $menu-items-transition-duration: 0.3s;
         // Hardware-Beschleunigung für bessere Performance
         will-change: transform;
 
+        // Der Link selbst trägt die Tap-Fläche: Als Inline-Element war sie nur
+        // so hoch wie der Text und damit deutlich unter dem üblichen
+        // Mindestmaß für Touch-Bedienung.
         .mobileMenuLinkItem {
+            display: flex;
+            align-items: center;
+            min-height: $tap-target;
             color: inherit;
             text-decoration: none;
         }
