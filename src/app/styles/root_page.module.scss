@@ -2,7 +2,8 @@
 
 // Sektionsmodell des Redesigns:
 // Sektionen werden nicht mehr auf Viewport-Höhe gezwängt und haben
-// keinen eigenen Scroll-Container mehr. Nur die Landing füllt die volle Höhe.
+// keinen eigenen Scroll-Container mehr. Volle Höhe haben nur die erste und
+// die letzte Sektion.
 .section {
   flex: 0 0 auto;
   display: flex;
@@ -15,6 +16,14 @@
   &:first-child {
     min-height: 100%;
     padding-block: 0;
+  }
+
+  // Die letzte Sektion (Kontakt) füllt ebenfalls die volle Höhe. Ist sie
+  // kürzer als der Scroll-Bereich, endet das Scrollen zwangsläufig mit
+  // Resten des vorherigen Abschnitts im Bild, weil der Scroll-Anschlag die
+  // fehlende Höhe von oben auffüllt.
+  &:last-child {
+    min-height: 100%;
   }
 }
 
