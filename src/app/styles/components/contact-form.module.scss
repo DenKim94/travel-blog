@@ -1,5 +1,9 @@
 @use '../variables.module.scss' as *;
 
+// Feste Breite des Absende-Buttons, entspricht der max-width von
+// .genericButton, die in der Desktopansicht ohnehin schon greift.
+$send-button-width: 300px;
+
 .contactFormContainer {
   width: 100%;
   max-width: $max-width;
@@ -113,9 +117,17 @@
   font-size: 0.9rem;
 }
 
+// Der Absende-Button ist in jeder Sprache gleich breit. Richtete er sich nach
+// seinem Text, wäre er bei "Send" (38 px Textbreite) nicht einmal halb so breit
+// wie bei "Отправить" (88 px) und spränge beim Absenden auf "Wird gesendet..."
+// (128 px) auseinander. Die feste Breite nimmt ihn aus dem Textfluss heraus;
+// auf schmalen Geräten deckelt 100 % sie auf die Zeilenbreite.
+.contactForm > button {
+  width: min(100%, #{$send-button-width});
+}
+
 // In der einspaltigen Ansicht steht der Absende-Button mittig unter dem
-// Formular. Der Button ist durch seine max-width schmaler als die Zeile und
-// würde sonst linksbündig stehen.
+// Formular. Er ist schmaler als die Zeile und würde sonst linksbündig stehen.
 @media screen and (max-width: $desktop-breakpoint) {
   .contactForm > button {
     justify-self: center;
